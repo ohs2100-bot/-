@@ -116,7 +116,7 @@ export function SeoAndSocialTab() {
             검색엔진(Google / Naver) 노출 미리보기
           </p>
           <p className="text-[12px] text-slate-600 truncate">
-            {typeof window !== 'undefined' ? window.location.origin : 'https://ohrealestate-law.kr'}
+            {seo.canonicalUrl || 'https://lawhs5.netlify.app/'}
           </p>
           <p className="text-[17px] font-medium text-blue-800 leading-snug line-clamp-1">
             {seo.metaTitle || data.content.brandName}
@@ -124,6 +124,19 @@ export function SeoAndSocialTab() {
           <p className="text-[13px] text-slate-600 leading-relaxed line-clamp-2">
             {seo.metaDescription}
           </p>
+        </div>
+
+        <div>
+          <label className="block text-[12px] font-semibold text-slate-700 mb-1.5">
+            대표 도메인 URL (Canonical URL / og:url)
+          </label>
+          <input
+            type="url"
+            value={seo.canonicalUrl}
+            onChange={(e) => updateSeo({ canonicalUrl: e.target.value })}
+            placeholder="https://lawhs5.netlify.app/"
+            className="w-full px-3 py-2 text-[13px] font-mono border border-slate-300 rounded-md"
+          />
         </div>
 
         <div>
@@ -168,9 +181,67 @@ export function SeoAndSocialTab() {
             type="text"
             value={seo.metaKeywords}
             onChange={(e) => updateSeo({ metaKeywords: e.target.value })}
-            placeholder="부동산전문변호사, 서초구 변호사, 전세보증금, 명도소송"
+            placeholder="오현석 변호사, 부동산전문변호사, 서초 부동산변호사, 전세보증금반환소송"
             className="w-full px-3 py-2 text-[13px] border border-slate-300 rounded-md"
           />
+        </div>
+
+        {/* Google & Naver Webmaster Verification Tags */}
+        <div className="pt-4 border-t border-slate-100 space-y-4">
+          <div>
+            <p className="text-[13px] font-semibold text-slate-900">
+              구글 · 네이버 검색엔진 소유확인 메타 태그
+            </p>
+            <p className="text-[12px] text-slate-500 mt-0.5">
+              구글 서치 콘솔 및 네이버 서치어드바이저에서 발급받은 인증 코드(또는 메타 태그 전체)를
+              입력하면 페이지 &lt;head&gt;에 즉시 삽입됩니다.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-[12px] font-semibold text-slate-700">
+                  Google (google-site-verification)
+                </label>
+                <span
+                  className={`text-[11px] font-medium ${
+                    seo.googleSiteVerification.trim() ? 'text-emerald-700' : 'text-slate-400'
+                  }`}
+                >
+                  {seo.googleSiteVerification.trim() ? '헤드 적용 중' : '미입력'}
+                </span>
+              </div>
+              <input
+                type="text"
+                value={seo.googleSiteVerification}
+                onChange={(e) => updateSeo({ googleSiteVerification: e.target.value })}
+                placeholder="인증 코드 또는 <meta ...> 태그 붙여넣기"
+                className="w-full px-3 py-2 text-[13px] font-mono border border-slate-300 rounded-md"
+              />
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-[12px] font-semibold text-slate-700">
+                  Naver (naver-site-verification)
+                </label>
+                <span
+                  className={`text-[11px] font-medium ${
+                    seo.naverSiteVerification.trim() ? 'text-emerald-700' : 'text-slate-400'
+                  }`}
+                >
+                  {seo.naverSiteVerification.trim() ? '헤드 적용 중' : '미입력'}
+                </span>
+              </div>
+              <input
+                type="text"
+                value={seo.naverSiteVerification}
+                onChange={(e) => updateSeo({ naverSiteVerification: e.target.value })}
+                placeholder="인증 코드 또는 <meta ...> 태그 붙여넣기"
+                className="w-full px-3 py-2 text-[13px] font-mono border border-slate-300 rounded-md"
+              />
+            </div>
+          </div>
         </div>
 
         <div className="pt-2 border-t border-slate-100">

@@ -242,7 +242,7 @@ export function AdminDashboard({ onClose, onLogout }: AdminDashboardProps) {
             {activeTab === 'overview' && (
               <div className="space-y-7">
                 <div>
-                  <h1 className="text-[22px] font-semibold text-slate-900">운영 현황 요약</h1>
+                  <h2 className="text-[22px] font-semibold text-slate-900">운영 현황 요약</h2>
                   <p className="text-[13px] text-slate-500 mt-0.5">
                     모든 변경 사항은 브라우저 LocalStorage에 즉시 저장되며, 추후 Firebase 또는
                     Supabase 데이터 계층으로 바로 전환할 수 있습니다.

@@ -54,6 +54,15 @@ function mergeWithDefaults(parsed: Partial<CmsDataState>): CmsDataState {
     baseContent.formspreeEndpoint = DEFAULT_CMS_DATA.content.formspreeEndpoint;
   }
 
+  if (storedVersion < 6) {
+    baseContent.heroSubcopy = baseContent.heroSubcopy.replaceAll('3,000건', '5,000건');
+    baseContent.attorneyGreetingTitle = baseContent.attorneyGreetingTitle.replaceAll(
+      '3,000건',
+      '5,000건'
+    );
+    baseContent.attorneyBio = baseContent.attorneyBio.replaceAll('3,000건', '5,000건');
+  }
+
   const baseSocial = {
     ...DEFAULT_CMS_DATA.social,
     ...(parsed.social ?? {}),
@@ -61,6 +70,18 @@ function mergeWithDefaults(parsed: Partial<CmsDataState>): CmsDataState {
 
   if (shouldMigrateFullProfile && baseSocial.naverBlogUrl === 'https://blog.naver.com') {
     baseSocial.naverBlogUrl = DEFAULT_CMS_DATA.social.naverBlogUrl;
+  }
+
+  const baseSeo = {
+    ...DEFAULT_CMS_DATA.seo,
+    ...(parsed.seo ?? {}),
+  };
+
+  if (storedVersion < 5) {
+    baseSeo.metaTitle = DEFAULT_CMS_DATA.seo.metaTitle;
+    baseSeo.metaDescription = DEFAULT_CMS_DATA.seo.metaDescription;
+    baseSeo.metaKeywords = DEFAULT_CMS_DATA.seo.metaKeywords;
+    baseSeo.canonicalUrl = DEFAULT_CMS_DATA.seo.canonicalUrl;
   }
 
   return {
@@ -74,10 +95,7 @@ function mergeWithDefaults(parsed: Partial<CmsDataState>): CmsDataState {
       ...DEFAULT_CMS_DATA.theme,
       ...(parsed.theme ?? {}),
     },
-    seo: {
-      ...DEFAULT_CMS_DATA.seo,
-      ...(parsed.seo ?? {}),
-    },
+    seo: baseSeo,
     social: baseSocial,
     cases: Array.isArray(parsed.cases) ? parsed.cases : DEFAULT_CMS_DATA.cases,
     columns: Array.isArray(parsed.columns) ? parsed.columns : DEFAULT_CMS_DATA.columns,

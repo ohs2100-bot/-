@@ -23,7 +23,7 @@ function LawFirmApplication() {
   const [adminOpen, setAdminOpen] = useState(false);
 
   // Sync live custom CSS variables (colors/fonts) & dynamic <head> SEO tags
-  useThemeAndSeoSync(data.theme, data.seo, data.content);
+  useThemeAndSeoSync(data.theme, data.seo, data.content, data.social);
 
   const scrollToConsult = useCallback(() => {
     const el = document.getElementById('consult');

@@ -85,6 +85,9 @@ export interface SeoSettings {
   metaDescription: string;
   metaKeywords: string;
   ogImageUrl: string;
+  canonicalUrl: string;
+  googleSiteVerification: string;
+  naverSiteVerification: string;
 }
 
 export interface SocialLinksSettings {

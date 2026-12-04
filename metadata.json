@@ -1,0 +1,6 @@
+{
+  "name": "부동산분쟁센터 오현석 변호사",
+  "description": "서울 서초구 법조타운 기반 대한변호사협회 등록 부동산전문변호사 오현석의 공식 웹사이트 및 통합 관리자 CMS. 임대차·명도, 매매·계약, 강제집행·경매 분쟁 전문 법률 서비스.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

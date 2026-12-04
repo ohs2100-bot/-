@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #0B192C;
+  --brand-accent: #C5A059;
+  --brand-bg: #F8FAFC;
+  --brand-surface: #FFFFFF;
+  --font-heading: 'Noto Serif KR', Georgia, serif;
+  --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  background-color: var(--brand-bg);
+  color: #111827;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--brand-bg);
+  color: #111827;
+  overflow-x: hidden;
+  word-break: keep-all;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.text-balance-kr {
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

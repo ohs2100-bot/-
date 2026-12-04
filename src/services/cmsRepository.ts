@@ -84,6 +84,10 @@ function mergeWithDefaults(parsed: Partial<CmsDataState>): CmsDataState {
     baseSeo.canonicalUrl = DEFAULT_CMS_DATA.seo.canonicalUrl;
   }
 
+  if (storedVersion < 7 && !baseSeo.googleSiteVerification) {
+    baseSeo.googleSiteVerification = DEFAULT_CMS_DATA.seo.googleSiteVerification;
+  }
+
   return {
     version: DEFAULT_CMS_DATA.version,
     adminPassword:

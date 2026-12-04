@@ -21,7 +21,9 @@ function syncOptionalVerificationMeta(name: string, rawValue: string) {
   const value = rawValue.trim();
   const existing = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
   if (!value) {
-    if (existing) existing.remove();
+    if (existing && existing.getAttribute('data-static-verification') !== 'true') {
+      existing.remove();
+    }
     return;
   }
   // Allow admin to paste either the raw token OR the full <meta ... content="..."> tag

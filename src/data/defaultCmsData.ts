@@ -182,7 +182,7 @@ export const RESOLUTION_STEPS = [
 ];
 
 export const DEFAULT_CMS_DATA: CmsDataState = {
-  version: 6,
+  version: 7,
   adminPassword: 'admin1234',
   content: {
     brandName: '부동산분쟁센터 오현석 변호사',
@@ -240,7 +240,7 @@ export const DEFAULT_CMS_DATA: CmsDataState = {
       '오현석 변호사, 부동산전문변호사, 서초 부동산변호사, 전세보증금반환소송, 명도소송, 임대차분쟁, 부동산분쟁센터, IBS법률사무소',
     ogImageUrl: GENERATED_ASSETS.ogDefault,
     canonicalUrl: 'https://lawhs5.netlify.app/',
-    googleSiteVerification: '',
+    googleSiteVerification: 'v29omyIEmPNiXDfy3SCFGDaYqLjuZZj5GVw8_PCj5-g',
     naverSiteVerification: '',
   },
   social: {
